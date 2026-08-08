@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pre-Calculus Readiness — Site Survey</title>
+<style>
+  :root{
+    --bg-deep:#0F2942;
+    --bg-panel:#14385C;
+    --bg-panel-2:#1B4A73;
+    --grid-line:rgba(255,255,255,0.07);
+    --grid-line-strong:rgba(255,255,255,0.14);
+    --paper:#EFE7D2;
+    --paper-2:#E7DCC0;
+    --ink:#1B2A38;
+    --ink-soft:#4A5C6A;
+    --cyan:#7FD4E8;
+    --cyan-bright:#C7EFF9;
+    --amber:#EFA24E;
+    --amber-dark:#B96B1A;
+    --green:#5FB489;
+    --green-dark:#2C6B4C;
+    --gold:#E3BE64;
+    --gold-dark:#8C6A1E;
+    --white:#FFFFFF;
+    --font-mono: Consolas, Menlo, Monaco, 'Courier New', monospace;
+    --font-sans: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    --radius: 3px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg-deep);
+    color:var(--white);
+    font-family:var(--font-sans);
+    min-height:100vh;
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size:26px 26px;
+    padding-bottom:64px;
+  }
+  a{color:inherit;}
+  button{font-family:inherit;}
+  ::selection{background:var(--cyan);color:var(--bg-deep);}
+
+  .wrap{max-width:920px;margin:0 auto;padding:28px 20px 40px;}
+
+  /* Top identity strip */
+  .topstrip{
+    display:flex;align-items:center;justify-content:space-between;
+    max-width:920px;margin:0 auto;padding:16px 20px 0;
+    font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;color:var(--cyan-bright);
+    text-transform:uppercase;opacity:.85;flex-wrap:wrap;gap:6px;
+  }
+  .topstrip .dim-line{color:rgba(255,255,255,0.35);}
+
+  h1,h2,h3{font-family:var(--font-mono);letter-spacing:.02em;margin:0 0 10px;}
+  .eyebrow{
+    font-family:var(--font-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--cyan);margin-bottom:8px;display:block;
+  }
+
+  /* Buttons */
+  .btn{
+    font-family:var(--font-mono);font-size:13px;letter-spacing:.04em;text-transform:uppercase;
+    padding:12px 22px;border-radius:var(--radius);border:1.5px solid var(--cyan);
+    background:transparent;color:var(--cyan-bright);cursor:pointer;transition:.15s ease;
+  }
+  .btn:hover{background:rgba(127,212,232,.12);}
+  .btn:disabled{opacity:.35;cursor:not-allowed;}
+  .btn-primary{background:var(--cyan);color:var(--bg-deep);border-color:var(--cyan);font-weight:700;}
+  .btn-primary:hover{background:var(--cyan-bright);}
+  .btn-ghost{border-color:rgba(255,255,255,.25);color:rgba(255,255,255,.75);}
+  .btn-ghost:hover{border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.06);}
+  .btn-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;}
+  .btn-sm{padding:8px 14px;font-size:11px;}
+
+  /* Paper panel */
+  .paper{
+    background:var(--paper);color:var(--ink);border-radius:var(--radius);
+    padding:26px 28px;position:relative;box-shadow:0 10px 30px rgba(0,0,0,.35);
+    border:1px solid rgba(0,0,0,.15);
+  }
+  .paper::after{
+    content:"";position:absolute;top:0;right:0;width:26px;height:26px;
+    background:linear-gradient(135deg, transparent 50%, rgba(0,0,0,.12) 50%);
+    border-bottom-left-radius:2px;
+  }
+  .paper h2, .paper h3{color:var(--ink);}
+  .paper p{color:var(--ink-soft);line-height:1.55;}
+
+  /* Progress bar */
+  .progress-track{height:8px;background:rgba(255,255,255,.12);border-radius:8px;overflow:hidden;}
+  .progress-fill{height:100%;background:linear-gradient(90deg,var(--cyan),var(--cyan-bright));transition:width .3s ease;}
+
+  /* Badges */
+  .badge{
+    font-family:var(--font-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;
+    padding:4px 9px;border-radius:20px;display:inline-flex;align-items:center;gap:5px;font-weight:700;
+  }
+  .badge-strong{background:rgba(95,180,137,.18);color:var(--green-dark);border:1px solid var(--green);}
+  .badge-review{background:rgba(227,190,100,.22);color:var(--gold-dark);border:1px solid var(--gold);}
+  .badge-priority{background:rgba(239,162,78,.22);color:var(--amber-dark);border:1px solid var(--amber);}
+  .badge-locked{background:rgba(0,0,0,.06);color:var(--ink-soft);border:1px solid rgba(0,0,0,.15);}
+
+  /* Cards */
+  .card{
+    background:var(--bg-panel);border:1px solid var(--grid-line-strong);border-radius:var(--radius);
+    padding:18px 20px;
+  }
+  .card + .card{margin-top:12px;}
+  .topic-card{cursor:pointer;transition:.15s ease;}
+  .topic-card:hover{border-color:var(--cyan);background:var(--bg-panel-2);}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  @media (max-width:640px){.grid2{grid-template-columns:1fr;}}
+
+  /* Choice buttons */
+  .choice-btn{
+    display:block;width:100%;text-align:left;padding:13px 16px;margin-bottom:9px;
+    border:1.5px solid rgba(27,42,56,.2);border-radius:var(--radius);background:#fff;
+    color:var(--ink);cursor:pointer;font-size:15px;transition:.12s ease;font-family:var(--font-sans);
+  }
+  .choice-btn:hover{border-color:var(--cyan);background:#f2fbfd;}
+  .choice-btn.selected{border-color:#2b7a94;background:#e3f6fb;font-weight:600;}
+  .choice-btn.correct{border-color:var(--green);background:rgba(95,180,137,.18);font-weight:700;}
+  .choice-btn.incorrect{border-color:#c65a3a;background:rgba(198,90,58,.14);}
+  .choice-btn.skip{border:none;background:none;color:var(--ink-soft);text-decoration:underline;font-size:13px;padding:4px 0;}
+
+  /* Title block (bottom fixed) */
+  .titleblock{
+    position:fixed;left:0;right:0;bottom:0;background:var(--bg-panel);
+    border-top:1px solid var(--grid-line-strong);
+    font-family:var(--font-mono);font-size:11px;letter-spacing:.05em;color:rgba(255,255,255,.8);
+    display:flex;align-items:center;justify-content:center;gap:22px;padding:9px 14px;flex-wrap:wrap;z-index:50;
+  }
+  .titleblock .tb-item{white-space:nowrap;}
+  .titleblock .tb-label{color:var(--cyan);text-transform:uppercase;margin-right:5px;}
+  .tb-dots{display:flex;gap:7px;}
+  .tb-dot{
+    width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.25);border:1px solid rgba(255,255,255,.4);
+    cursor:pointer;
+  }
+  .tb-dot.active{background:var(--cyan);border-color:var(--cyan);}
+  .tb-dot.done{background:var(--green);border-color:var(--green);}
+  .tb-dot.locked{cursor:not-allowed;opacity:.4;}
+  @media (max-width:700px){.titleblock{font-size:9.5px;gap:12px;} .tb-hide-mobile{display:none;}}
+
+  /* Foundation diagram */
+  .diagram{border:1px dashed var(--grid-line-strong);border-radius:var(--radius);padding:22px 18px;background:rgba(255,255,255,.02);}
+  .tier-row{display:flex;align-items:stretch;gap:8px;margin-bottom:8px;}
+  .tier-label{
+    width:112px;flex-shrink:0;font-family:var(--font-mono);font-size:10px;letter-spacing:.06em;
+    color:rgba(255,255,255,.55);display:flex;align-items:center;text-transform:uppercase;text-align:right;justify-content:flex-end;padding-right:8px;
+  }
+  .tier-blocks{display:flex;flex:1;gap:6px;}
+  .t-block{
+    flex:1;min-height:46px;border-radius:2px;display:flex;align-items:center;justify-content:center;
+    font-family:var(--font-mono);font-size:10.5px;text-align:center;padding:6px;line-height:1.25;
+    border:1.5px dashed rgba(255,255,255,.3);color:rgba(255,255,255,.55);cursor:pointer;transition:.15s ease;
+  }
+  .t-block:hover{transform:translateY(-2px);}
+  .t-block.strong{background:rgba(95,180,137,.22);border:1.5px solid var(--green);color:#e9fbf1;}
+  .t-block.review{background:rgba(227,190,100,.22);border:1.5px solid var(--gold);color:#fff8e6;}
+  .t-block.priority{background:rgba(239,162,78,.24);border:1.5px solid var(--amber);color:#fff2e2;}
+
+  /* Lesson content */
+  .rules-box{background:rgba(127,212,232,.14);border-left:4px solid var(--cyan);padding:14px 16px;border-radius:2px;margin:14px 0;}
+  .rules-box ul{margin:6px 0 0;padding-left:18px;}
+  .example-box{background:#fff;border:1px solid rgba(0,0,0,.12);border-radius:2px;padding:14px 16px;margin:10px 0;}
+  .example-box .steps{font-family:var(--font-mono);font-size:14px;line-height:1.9;color:var(--ink-soft);}
+  .mistake-box{background:rgba(239,162,78,.14);border-left:4px solid var(--amber);padding:14px 16px;border-radius:2px;margin:14px 0;}
+  .mistake-box ul{margin:6px 0 0;padding-left:18px;}
+
+  .stamp{
+    display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-weight:800;letter-spacing:.08em;
+    color:var(--green-dark);border:3px solid var(--green-dark);padding:8px 16px;border-radius:4px;
+    transform:rotate(-4deg);text-transform:uppercase;animation:stampIn .35s ease;
+  }
+  @keyframes stampIn{from{transform:rotate(-4deg) scale(1.6);opacity:0;}to{transform:rotate(-4deg) scale(1);opacity:1;}}
+
+  .week-toggle{display:flex;gap:8px;}
+  .week-toggle button{flex:1;}
+  .week-toggle button.active{background:var(--cyan);color:var(--bg-deep);border-color:var(--cyan);font-weight:700;}
+
+  .section-nav{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap;}
+  .hairline{border:none;border-top:1px solid rgba(255,255,255,.12);margin:26px 0;}
+  .muted{color:rgba(255,255,255,.6);font-size:13.5px;}
+  .center{text-align:center;}
+  input[type=text]{
+    font-family:var(--font-mono);background:#fff;color:var(--ink);border:1.5px solid rgba(0,0,0,.2);
+    border-radius:2px;padding:9px 12px;font-size:14px;
+  }
+  ::-webkit-scrollbar{width:10px;}
+  ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.15);border-radius:8px;}
+</style>
+</head>
+<body>
+<div class="topstrip">
+  <span>PRE-CALCULUS READINESS SURVEY</span>
+  <span class="dim-line" id="topstripRight">SCALE: N/A &nbsp;·&nbsp; REV: 1.0</span>
+</div>
+<div class="wrap" id="app"></div>
+
+<div class="titleblock">
+  <span class="tb-item tb-hide-mobile"><span class="tb-label">Project</span>Precalc Readiness</span>
+  <span class="tb-item"><span class="tb-label">Client</span><span id="tbClient">STUDENT</span></span>
+  <span class="tb-item"><span class="tb-label">Sheet</span><span id="tbSheet">01/05</span></span>
+  <div class="tb-dots" id="tbDots"></div>
+</div>
+
+<script>
+/* ======================= DATA ======================= */
+const TOPICS = [
+{
+  id:'t1', tier:1, tag:'SEC. 01', title:'Number Sense & Operations',
+  why:'Precalculus assumes instant, error-free comfort with order of operations, fractions, percents, and basic exponent rules — this is the bedrock everything else sits on.',
+  rules:[
+    'PEMDAS: Parentheses/grouping → Exponents → Multiply/Divide (left to right) → Add/Subtract (left to right).',
+    'To add or subtract fractions, first rewrite with a common denominator. To multiply, multiply straight across. To divide, multiply by the reciprocal.',
+    'percent → decimal: divide by 100. The word "of" means multiply.',
+    '(−a)² is positive (negative times negative). −a² means −(a²), which is negative.',
+    'A negative number to an odd power stays negative; to an even power becomes positive.'
+  ],
+  examples:[
+    {p:'Evaluate 5 − 2(4 − 6)²', steps:['(4 − 6) = −2','(−2)² = 4','2 × 4 = 8','5 − 8 = −3'], ans:'−3'},
+    {p:'Simplify 2/3 − 1/4', steps:['LCD = 12','2/3 = 8/12, 1/4 = 3/12','8/12 − 3/12 = 5/12'], ans:'5/12'}
+  ],
+  mistakes:[
+    'Working left to right without respecting exponents/parentheses first.',
+    'Adding fraction denominators together (3/4 + 5/6 ≠ 8/10).',
+    'Confusing −5² (= −25) with (−5)² (= 25).'
+  ],
+  diag:[
+    {q:'Evaluate: −8 + 3 × (−2)', c:['−14','−22','14','−2'], a:0, w:'3×(−2)=−6, then −8+(−6)=−14.'},
+    {q:'Add: 3/4 + 5/6', c:['19/12','8/10','1 5/12','14/10'], a:0, w:'LCD is 12: 9/12+10/12=19/12 (=1 7/12).'},
+    {q:'What is 15% of 240?', c:['36','3.6','24','60'], a:0, w:'0.15 × 240 = 36.'},
+    {q:'Evaluate: (−3)² − 2³', c:['1','−1','17','−17'], a:0, w:'9 − 8 = 1.'},
+    {q:'Which value is greatest: 0.35, 3/8, 1/3, 30%?', c:['0.35','3/8','1/3','30%'], a:1, w:'3/8 = 0.375, the largest of the four.'}
+  ],
+  practice:[
+    {q:'Evaluate: −6 + 4 × (−3)', c:['−18','−30','18','6'], a:0, w:'4×(−3)=−12, then −6+(−12)=−18.'},
+    {q:'Add: 2/3 + 3/5', c:['19/15','5/8','6/15','13/15'], a:0, w:'LCD 15: 10/15+9/15=19/15.'},
+    {q:'What is 25% of 180?', c:['45','4.5','36','72'], a:0, w:'0.25 × 180 = 45.'},
+    {q:'Evaluate: (−2)³ − 3²', c:['−17','17','−1','1'], a:0, w:'−8 − 9 = −17.'},
+    {q:'Which is smallest: 0.55, 5/8, 2/3, 60%?', c:['0.55','5/8','2/3','60%'], a:0, w:'0.55 is less than 0.6, 0.625, and 0.667.'}
+  ]
+},
+{
+  id:'t2', tier:1, tag:'SEC. 02', title:'Ratios, Proportions & Percent Applications',
+  why:'Proportions and percent-change reasoning show up constantly as the "real-world" word problems woven into precalc, especially growth and decay modeling.',
+  rules:[
+    'Cross-multiply to solve proportions: a/b = c/d → ad = bc.',
+    'Percent change = (new − old) / old × 100%.',
+    'Unit rate: divide to find "per one," then scale up.',
+    'Simplify ratios like fractions — divide both sides by their GCD.'
+  ],
+  examples:[
+    {p:'Solve 5/9 = x/36', steps:['Cross multiply: 9x = 5 × 36','9x = 180','x = 20'], ans:'20'},
+    {p:'Find the percent decrease from 80 to 60', steps:['Change = 80 − 60 = 20','20 / 80 = 0.25','= 25% decrease'], ans:'25%'}
+  ],
+  mistakes:[
+    'Dividing by the new value instead of the original when finding percent change.',
+    'Cross-multiplying the wrong pairs (mixing up which numbers multiply together).',
+    'Forgetting to simplify a ratio to lowest terms.'
+  ],
+  diag:[
+    {q:'Solve the proportion: 3/4 = x/20', c:['15','16','5','26.67'], a:0, w:'Cross multiply: 4x=60, x=15.'},
+    {q:'A $40 shirt is 25% off. What is the sale price?', c:['$30','$10','$35','$32'], a:0, w:'40 × 0.75 = $30.'},
+    {q:'8 pencils cost $2.00. How much do 20 pencils cost?', c:['$5.00','$4.00','$2.50','$8.00'], a:0, w:'Unit rate $0.25/pencil × 20 = $5.00.'},
+    {q:'A population grows from 200 to 250. Percent increase?', c:['25%','20%','50%','5%'], a:0, w:'(250−200)/200 = 25%.'},
+    {q:'Simplify the ratio 18:24 to lowest terms.', c:['3:4','6:8','9:12','2:3'], a:0, w:'Divide both by 6: 3:4.'}
+  ],
+  practice:[
+    {q:'Solve: 2/5 = x/35', c:['14','17.5','70','10'], a:0, w:'5x=70, x=14.'},
+    {q:'A $60 jacket is 30% off. Sale price?', c:['$42','$18','$30','$48'], a:0, w:'60 × 0.7 = $42.'},
+    {q:'5 apples cost $3.00. How much do 15 apples cost?', c:['$9.00','$6.00','$15.00','$3.60'], a:0, w:'Rate $0.60/apple × 15 = $9.00.'},
+    {q:'A price rises from $50 to $65. Percent increase?', c:['30%','15%','23%','50%'], a:0, w:'(65−50)/50=30%.'},
+    {q:'Simplify 15:20.', c:['3:4','4:5','5:6','1:2'], a:0, w:'Divide both by 5: 3:4.'}
+  ]
+},
+{
+  id:'t3', tier:2, tag:'SEC. 03', title:'Algebraic Expressions & Simplifying',
+  why:'Combining like terms and distributing correctly is the grammar of algebra — every precalc function is built out of these manipulations.',
+  rules:[
+    'Only combine terms with the exact same variable part.',
+    'Distribute a factor to every term inside parentheses — distributing a negative flips every sign inside.',
+    'To evaluate, substitute the value in parentheses first, then follow order of operations.'
+  ],
+  examples:[
+    {p:'Simplify 7 − 3(x − 2)', steps:['Distribute −3: 7 − 3x + 6','Combine: 13 − 3x'], ans:'13 − 3x'},
+    {p:'Evaluate 3x² + 2x − 1 at x = −1', steps:['3(−1)² + 2(−1) − 1','3(1) − 2 − 1','3 − 2 − 1 = 0'], ans:'0'}
+  ],
+  mistakes:[
+    'Forgetting to distribute the negative sign to every term.',
+    'Combining unlike terms (like x and x²).',
+    'Sign errors when substituting negative numbers — always use parentheses around the substituted value.'
+  ],
+  diag:[
+    {q:'Simplify: 4x + 7 − 2x + 3', c:['2x + 10','2x + 4','6x + 10','2x + 21'], a:0, w:'4x−2x=2x; 7+3=10.'},
+    {q:'Distribute and simplify: 3(2x − 5) + 4', c:['6x − 11','6x − 1','6x − 19','5x − 11'], a:0, w:'6x−15+4=6x−11.'},
+    {q:'Evaluate 2x² − 3x + 1 at x = −2', c:['15','−1','9','−9'], a:0, w:'2(4)−3(−2)+1=8+6+1=15.'},
+    {q:'Simplify: 5(x+2) − 3(x−1)', c:['2x + 13','2x + 7','8x + 13','2x + 9'], a:0, w:'5x+10−3x+3=2x+13.'},
+    {q:'Which is equivalent to −2(3x − 4)?', c:['−6x + 8','−6x − 8','6x − 8','−6x + 4'], a:0, w:'−2×3x=−6x, −2×−4=+8.'}
+  ],
+  practice:[
+    {q:'Simplify: 6x + 5 − 3x − 9', c:['3x − 4','3x + 4','9x − 4','3x − 14'], a:0, w:'6x−3x=3x; 5−9=−4.'},
+    {q:'Distribute and simplify: 4(3x − 2) + 5', c:['12x − 3','12x + 3','12x − 13','7x − 3'], a:0, w:'12x−8+5=12x−3.'},
+    {q:'Evaluate 3x² − 2x + 4 at x = −1', c:['9','5','−1','3'], a:0, w:'3(1)+2+4=9.'},
+    {q:'Simplify: 4(x+3) − 2(x−5)', c:['2x + 22','2x + 2','6x + 22','2x + 7'], a:0, w:'4x+12−2x+10=2x+22.'},
+    {q:'Which is equivalent to −3(2x − 5)?', c:['−6x + 15','−6x − 15','6x − 15','−6x + 5'], a:0, w:'−3×2x=−6x, −3×−5=+15.'}
+  ]
+},
+{
+  id:'t4', tier:2, tag:'SEC. 04', title:'Linear Equations & Inequalities',
+  why:'Solving equations and inequalities cleanly — including rearranging formulas — is used in every unit of precalc, from function equations to physics-style models.',
+  rules:[
+    'Do the same operation to both sides to keep an equation balanced.',
+    'Combine like terms and clear parentheses before isolating the variable.',
+    'When multiplying or dividing an inequality by a negative number, flip the inequality sign.'
+  ],
+  examples:[
+    {p:'Solve 5x − 3 = 2x + 9', steps:['Subtract 2x: 3x − 3 = 9','Add 3: 3x = 12','x = 4'], ans:'x = 4'},
+    {p:'Solve for r in C = 2πr', steps:['Divide both sides by 2π','r = C / (2π)'], ans:'r = C/(2π)'}
+  ],
+  mistakes:[
+    'Forgetting to flip the inequality sign when multiplying/dividing by a negative.',
+    'Distributing incorrectly before combining like terms.',
+    'Treating a literal-equation variable differently than a numeric one.'
+  ],
+  diag:[
+    {q:'Solve: 3x − 7 = 14', c:['7','21','2.33','−7'], a:0, w:'3x=21, x=7.'},
+    {q:'Solve: 2(x+3) = 5x − 9', c:['5','1','−5','3'], a:0, w:'2x+6=5x−9 → 15=3x → x=5.'},
+    {q:'Solve A = ½bh for h.', c:['h = 2A/b','h = A/(2b)','h = 2A − b','h = b/(2A)'], a:0, w:'Multiply both sides by 2, then divide by b.'},
+    {q:'Solve: −2x + 5 > 11', c:['x < −3','x > −3','x < 3','x > 3'], a:0, w:'−2x>6 → x<−3 (flip when dividing by negative).'},
+    {q:'Solve: 4x + 1 = 2x + 1', c:['0','1','−1','No solution'], a:0, w:'2x=0 → x=0.'}
+  ],
+  practice:[
+    {q:'Solve: 4x − 5 = 19', c:['6','24','3.5','−6'], a:0, w:'4x=24, x=6.'},
+    {q:'Solve: 3(x−2) = 2x + 1', c:['7','−7','1','5'], a:0, w:'3x−6=2x+1 → x=7.'},
+    {q:'Solve P = 2l + 2w for w.', c:['w = (P−2l)/2','w = P − 2l/2','w = (P+2l)/2','w = 2(P−l)'], a:0, w:'Subtract 2l, divide by 2.'},
+    {q:'Solve: −3x + 4 ≥ 13', c:['x ≤ −3','x ≥ −3','x ≤ 3','x ≥ 3'], a:0, w:'−3x≥9 → x≤−3 (flip sign).'},
+    {q:'Solve: 5x + 2 = 5x − 4', c:['No solution','x = 0','x = 1','All real numbers'], a:0, w:'2=−4 is never true → no solution.'}
+  ]
+},
+{
+  id:'t5', tier:2, tag:'SEC. 05', title:'Graphing Lines & Slope',
+  why:'Precalc treats lines as the simplest function family — slope reasoning about rates of change reappears constantly through the whole course.',
+  rules:[
+    'Slope: m = (y₂ − y₁) / (x₂ − x₁).',
+    'Slope-intercept form y = mx + b: m is the slope, b is the y-intercept.',
+    'Parallel lines share the same slope; perpendicular lines have negative-reciprocal slopes.',
+    'Horizontal lines have slope 0; vertical lines have undefined slope.'
+  ],
+  examples:[
+    {p:'Find the slope between (−1,4) and (3,−4)', steps:['m = (−4−4)/(3−(−1))','= −8/4 = −2'], ans:'−2'},
+    {p:'Write the equation of a line through (0,5) with slope −1/2', steps:['y = mx + b','b = 5 (the y-intercept)','y = −1/2 x + 5'], ans:'y = −1/2x + 5'}
+  ],
+  mistakes:[
+    'Subtracting coordinates in inconsistent order.',
+    'Mixing up which number is the slope and which is the y-intercept.',
+    'Confusing slope 0 (horizontal) with undefined slope (vertical).'
+  ],
+  diag:[
+    {q:'Find the slope between (2,3) and (6,11).', c:['2','1/2','−2','4'], a:0, w:'(11−3)/(6−2)=8/4=2.'},
+    {q:'What is the slope of y = −3x + 7?', c:['−3','7','3','−7'], a:0, w:'Coefficient of x is the slope.'},
+    {q:'A line has slope 4 and passes through (0,−2). Its equation is:', c:['y = 4x − 2','y = −2x + 4','y = 4x + 2','y = 2x − 4'], a:0, w:'y=mx+b with m=4, b=−2.'},
+    {q:'Which line is parallel to y = 2x + 5?', c:['y = 2x − 3','y = −2x + 5','y = ½x + 5','y = 2x² + 5'], a:0, w:'Parallel lines share slope 2.'},
+    {q:'Find the slope of the vertical line x = 4.', c:['Undefined','0','1','4'], a:0, w:'Vertical lines always have undefined slope.'}
+  ],
+  practice:[
+    {q:'Find the slope between (1,2) and (5,14).', c:['3','1/3','−3','6'], a:0, w:'(14−2)/(5−1)=12/4=3.'},
+    {q:'Slope of y = 5x − 2?', c:['5','−2','−5','2'], a:0, w:'Coefficient of x.'},
+    {q:'A line has slope −3 and passes through (0,4). Its equation:', c:['y = −3x + 4','y = 4x − 3','y = −3x − 4','y = 3x + 4'], a:0, w:'y=mx+b.'},
+    {q:'Which line is parallel to y = −4x + 1?', c:['y = −4x + 9','y = 4x + 1','y = −¼x + 1','y = −4x² + 1'], a:0, w:'Same slope, −4.'},
+    {q:'Slope of the horizontal line y = 7?', c:['0','Undefined','7','1'], a:0, w:'Horizontal lines always have slope 0.'}
+  ]
+},
+{
+  id:'t6', tier:3, tag:'SEC. 06', title:'Polynomials & Factoring',
+  why:'Multiplying and factoring polynomials is the toolkit precalc uses to solve, simplify, and graph polynomial and rational functions.',
+  rules:[
+    'FOIL (First, Outer, Inner, Last) to multiply two binomials.',
+    'To factor x² + bx + c, find two numbers that multiply to c and add to b.',
+    'Always look for a GCF (greatest common factor) before factoring further.',
+    'Difference of squares: a² − b² = (a−b)(a+b). Perfect square: (a±b)² = a² ± 2ab + b².'
+  ],
+  examples:[
+    {p:'Multiply (x − 4)(x + 6)', steps:['x² + 6x − 4x − 24'], ans:'x² + 2x − 24'},
+    {p:'Factor 2x² − 8 completely', steps:['GCF is 2: 2(x² − 4)','Difference of squares: 2(x−2)(x+2)'], ans:'2(x−2)(x+2)'}
+  ],
+  mistakes:[
+    'Forgetting to pull out the GCF before factoring further.',
+    'Sign errors when the two needed numbers are both negative or mixed.',
+    'Forgetting the middle term when squaring a binomial, e.g. writing (2x−3)² as 4x²−9.'
+  ],
+  diag:[
+    {q:'Multiply: (x + 3)(x − 5)', c:['x² − 2x − 15','x² + 2x − 15','x² − 2x + 15','x² − 8x − 15'], a:0, w:'x²−5x+3x−15=x²−2x−15.'},
+    {q:'Factor: x² + 7x + 12', c:['(x+3)(x+4)','(x+2)(x+6)','(x+1)(x+12)','(x−3)(x−4)'], a:0, w:'3 and 4 multiply to 12, add to 7.'},
+    {q:'Factor completely: 3x² − 12', c:['3(x−2)(x+2)','(3x−2)(x+2)','3(x−4)(x+1)','3(x+2)²'], a:0, w:'GCF 3, then difference of squares.'},
+    {q:'Factor: x² − 9x + 20', c:['(x−4)(x−5)','(x−2)(x−10)','(x+4)(x+5)','(x−1)(x−20)'], a:0, w:'−4 and −5 multiply to 20, add to −9.'},
+    {q:'Simplify: (2x − 3)²', c:['4x² − 12x + 9','4x² − 9','4x² + 9','2x² − 12x + 9'], a:0, w:'(a−b)²=a²−2ab+b².'}
+  ],
+  practice:[
+    {q:'Multiply: (x + 2)(x − 6)', c:['x² − 4x − 12','x² + 4x − 12','x² − 4x + 12','x² − 8x − 12'], a:0, w:'x²−6x+2x−12=x²−4x−12.'},
+    {q:'Factor: x² + 8x + 15', c:['(x+3)(x+5)','(x+1)(x+15)','(x−3)(x−5)','(x+15)(x−1)'], a:0, w:'3 and 5 multiply to 15, add to 8.'},
+    {q:'Factor completely: 5x² − 20', c:['5(x−2)(x+2)','(5x−2)(x+2)','5(x−4)(x+1)','5(x+2)²'], a:0, w:'GCF 5, then difference of squares.'},
+    {q:'Factor: x² − 11x + 30', c:['(x−5)(x−6)','(x−3)(x−10)','(x+5)(x+6)','(x−2)(x−15)'], a:0, w:'−5 and −6 multiply to 30, add to −11.'},
+    {q:'Simplify: (3x − 2)²', c:['9x² − 12x + 4','9x² − 4','9x² + 4','3x² − 12x + 4'], a:0, w:'(a−b)²=a²−2ab+b².'}
+  ]
+},
+{
+  id:'t7', tier:3, tag:'SEC. 07', title:'Rational Expressions & Equations',
+  why:'Rational expressions behave like numeric fractions but with polynomials — precalc rational functions, their domains, and asymptotes all depend on this.',
+  rules:[
+    'Factor first, then cancel common factors — never cancel terms that are only added or subtracted.',
+    'To multiply, multiply straight across after factoring/canceling.',
+    'To add or subtract, find a common denominator, just like numeric fractions.',
+    'To solve a rational equation, clear denominators, then always check for extraneous solutions.'
+  ],
+  examples:[
+    {p:'Simplify (x² − 16)/(x − 4)', steps:['Factor: (x−4)(x+4)/(x−4)','Cancel (x−4)'], ans:'x + 4'},
+    {p:'Solve 4/x = 8/(x+3)', steps:['Cross multiply: 4(x+3)=8x','4x+12=8x','12=4x → x=3'], ans:'x = 3'}
+  ],
+  mistakes:[
+    'Canceling terms instead of factors, e.g. wrongly "simplifying" (x+5)/x.',
+    'Forgetting to factor before canceling.',
+    'Not checking for values that make the original denominator zero.'
+  ],
+  diag:[
+    {q:'Simplify: (x² − 9)/(x + 3)', c:['x − 3','x + 3','x² − 3','Cannot be simplified'], a:0, w:'Factor top, cancel (x+3).'},
+    {q:'Multiply: (2/x) × (x²/6)', c:['x/3','x²/3','2x/3','x/6'], a:0, w:'(2x²)/(6x)=x/3.'},
+    {q:'Solve: 3/x = 6/(x+2)', c:['2','−2','4','1'], a:0, w:'3(x+2)=6x → 6=3x → x=2.'},
+    {q:'Simplify: (x + 5)/(x² − 25)', c:['1/(x−5)','1/(x+5)','x − 5','Cannot be simplified'], a:0, w:'Factor bottom, cancel (x+5).'},
+    {q:'Add: 1/x + 1/(2x)', c:['3/(2x)','2/(3x)','1/(3x)','2/x'], a:0, w:'2/2x+1/2x=3/2x.'}
+  ],
+  practice:[
+    {q:'Simplify: (x² − 4)/(x + 2)', c:['x − 2','x + 2','x² − 2','Cannot be simplified'], a:0, w:'Factor top, cancel (x+2).'},
+    {q:'Multiply: (3/x) × (x²/9)', c:['x/3','x²/3','3x/9','x/9'], a:0, w:'(3x²)/(9x)=x/3.'},
+    {q:'Solve: 4/x = 8/(x+1)', c:['1','−1','2','0.5'], a:0, w:'4(x+1)=8x → 4=4x → x=1.'},
+    {q:'Simplify: (x + 7)/(x² − 49)', c:['1/(x−7)','1/(x+7)','x − 7','Cannot be simplified'], a:0, w:'Factor bottom, cancel (x+7).'},
+    {q:'Add: 1/(2x) + 1/x', c:['3/(2x)','2/(3x)','1/(3x)','2/x'], a:0, w:'1/2x+2/2x=3/2x.'}
+  ]
+},
+{
+  id:'t8', tier:3, tag:'SEC. 08', title:'Radicals & Rational Exponents',
+  why:'Radicals and rational exponents are two notations for the same idea — precalc constantly converts between them, especially with power and radical functions.',
+  rules:[
+    '√(a·b) = √a · √b — pull out perfect-square factors to simplify.',
+    'aᵐ/ⁿ = the n-th root of a, raised to the m power.',
+    'Only "like radicals" (same number under the root) can be combined by addition/subtraction.',
+    'To solve a radical equation: isolate the radical, raise both sides to the matching power, then check for extraneous solutions.'
+  ],
+  examples:[
+    {p:'Simplify √75', steps:['75 = 25 × 3','√75 = √25 × √3'], ans:'5√3'},
+    {p:'Solve √(2x − 1) = 3', steps:['Square both sides: 2x − 1 = 9','2x = 10','x = 5 (check: √9=3 ✓)'], ans:'x = 5'}
+  ],
+  mistakes:[
+    'Adding what is under different radicals directly (√18 + √8 is not √26).',
+    'Mixing up which number is the root index vs. the power in aᵐ/ⁿ.',
+    'Forgetting to square the entire side (not just one term) when solving.'
+  ],
+  diag:[
+    {q:'Simplify: √50', c:['5√2','25√2','5√5','10√5'], a:0, w:'50=25×2, √25=5.'},
+    {q:'Simplify: 8^(2/3)', c:['4','16','512','64'], a:0, w:'Cube root of 8 is 2, then 2²=4.'},
+    {q:'Simplify: √18 + √8', c:['5√2','√26','26','5√4'], a:0, w:'√18=3√2, √8=2√2, sum=5√2.'},
+    {q:'Write √x⁵ using a rational exponent.', c:['x^(5/2)','x^(2/5)','5x^(1/2)','x¹⁰'], a:0, w:'The root is 2, the power is 5.'},
+    {q:'Solve: √(x + 3) = 5', c:['22','2','28','25'], a:0, w:'x+3=25 → x=22.'}
+  ],
+  practice:[
+    {q:'Simplify: √72', c:['6√2','36√2','6√6','12√2'], a:0, w:'72=36×2, √36=6.'},
+    {q:'Simplify: 27^(2/3)', c:['9','18','729','81'], a:0, w:'Cube root of 27 is 3, then 3²=9.'},
+    {q:'Simplify: √32 + √18', c:['7√2','√50','50','7√4'], a:0, w:'√32=4√2, √18=3√2, sum=7√2.'},
+    {q:'Write √x⁷ using a rational exponent.', c:['x^(7/2)','x^(2/7)','7x^(1/2)','x¹⁴'], a:0, w:'The root is 2, the power is 7.'},
+    {q:'Solve: √(x + 7) = 4', c:['9','23','16','3'], a:0, w:'x+7=16 → x=9.'}
+  ]
+},
+{
+  id:'t9', tier:3, tag:'SEC. 09', title:'Systems of Equations',
+  why:'Systems reappear throughout precalc — finding intersections of functions, solving models with two unknowns — and both build on substitution and elimination fluency.',
+  rules:[
+    'Substitution: solve one equation for a variable, then plug it into the other.',
+    'Elimination: add or subtract equations (scaling first if needed) to cancel a variable.',
+    'Parallel lines (same slope, different intercept) → no solution.',
+    'Identical lines (same equation in disguise) → infinitely many solutions.'
+  ],
+  examples:[
+    {p:'Solve x + 2y = 8 and x − y = 2 by elimination', steps:['Subtract: (x+2y)−(x−y)=8−2','3y=6 → y=2','x=y+2=4'], ans:'(4, 2)'},
+    {p:'Solve y = x − 1 and 2x + y = 11 by substitution', steps:['2x + (x−1) = 11','3x = 12 → x = 4','y = 3'], ans:'(4, 3)'}
+  ],
+  mistakes:[
+    'Forgetting to distribute a negative sign when subtracting one whole equation from another.',
+    'Losing track of which variable was already substituted.',
+    'Not checking the solution in both original equations.'
+  ],
+  diag:[
+    {q:'Solve by substitution: y = 2x+1 and 3x+y = 11.', c:['(2,5)','(5,2)','(2,−5)','(−2,5)'], a:0, w:'3x+2x+1=11 → x=2, y=5.'},
+    {q:'Solve by elimination: x+y=7 and x−y=1.', c:['(4,3)','(3,4)','(7,1)','(4,−3)'], a:0, w:'Add: 2x=8 → x=4, y=3.'},
+    {q:'How many solutions: y=3x+2 and y=3x−5?', c:['No solution','One solution','Infinite solutions','Two solutions'], a:0, w:'Same slope, different intercept → parallel, no solution.'},
+    {q:'Solve: 2x+3y=12 and x=3.', c:['(3,2)','(2,3)','(3,6)','(6,2)'], a:0, w:'6+3y=12 → y=2.'},
+    {q:'Which system has infinitely many solutions?', c:['y=2x+4 & 2y=4x+8','y=2x+4 & y=2x−4','y=2x+4 & y=−2x+4','y=2x+4 & y=3x+4'], a:0, w:'The second equation is just 2× the first — same line.'}
+  ],
+  practice:[
+    {q:'Solve by substitution: y=x+3 and 2x+y=15.', c:['(4,7)','(7,4)','(4,−7)','(3,4)'], a:0, w:'2x+x+3=15 → x=4, y=7.'},
+    {q:'Solve by elimination: x+y=10 and x−y=2.', c:['(6,4)','(4,6)','(10,2)','(6,−4)'], a:0, w:'Add: 2x=12 → x=6, y=4.'},
+    {q:'How many solutions: y=−x+5 and y=−x+9?', c:['No solution','One solution','Infinite solutions','Two solutions'], a:0, w:'Parallel lines, no solution.'},
+    {q:'Solve: 3x+2y=16 and x=4.', c:['(4,2)','(2,4)','(4,8)','(8,2)'], a:0, w:'12+2y=16 → y=2.'},
+    {q:'Which system has infinitely many solutions?', c:['y=3x−1 & 2y=6x−2','y=3x−1 & y=3x+1','y=3x−1 & y=−3x−1','y=3x−1 & y=x−1'], a:0, w:'The second is 2× the first — the same line.'}
+  ]
+},
+{
+  id:'t10', tier:4, tag:'SEC. 10', title:'Functions: Notation, Domain & Range',
+  why:'Function notation, domain, and range are the language of the whole precalc course — quadratics, exponentials, logs, and trig are all taught as "types of functions."',
+  rules:[
+    'f(x) is a name for "the output when you plug x into the rule" — evaluate by substituting and simplifying.',
+    'Domain = all allowed inputs. Two red flags: dividing by zero, and square roots of negative numbers.',
+    'The vertical line test: if any vertical line crosses the graph more than once, it is not a function.'
+  ],
+  examples:[
+    {p:'If f(x) = 3x − 5, find f(4)', steps:['3(4) − 5','12 − 5'], ans:'7'},
+    {p:'Find the domain of h(x) = √(x + 6)', steps:['Need x + 6 ≥ 0','x ≥ −6'], ans:'x ≥ −6'}
+  ],
+  mistakes:[
+    'Treating f(x) like multiplication ("f times x").',
+    'Forgetting to exclude denominator-zero values from the domain.',
+    'Flipping the inequality direction when finding the domain of a square root.'
+  ],
+  diag:[
+    {q:'If f(x) = 2x² − 3x + 1, find f(3).', c:['10','16','4','28'], a:0, w:'2(9)−9+1=18−9+1=10.'},
+    {q:'What is the domain of f(x) = 1/(x−4)?', c:['x ≠ 4','x ≠ 0','x ≥ 4','All real numbers'], a:0, w:'x=4 makes the denominator zero.'},
+    {q:'What is the domain of g(x) = √(x−2)?', c:['x ≥ 2','x ≤ 2','x ≠ 2','All real numbers'], a:0, w:'Need x−2 ≥ 0.'},
+    {q:'A graph represents a function if:', c:['every vertical line crosses it at most once','every horizontal line crosses it at most once','the graph is a straight line','the graph passes through the origin'], a:0, w:'This is the vertical line test.'},
+    {q:'If f(x) = x² + 1, find f(−2).', c:['5','−3','3','−5'], a:0, w:'4+1=5.'}
+  ],
+  practice:[
+    {q:'f(x) = 2x² + x − 4. Find f(2).', c:['6','10','2','14'], a:0, w:'8+2−4=6.'},
+    {q:'Domain of f(x) = 1/(x+5)?', c:['x ≠ −5','x ≠ 5','x ≥ −5','All reals'], a:0, w:'x=−5 makes the denominator zero.'},
+    {q:'Domain of g(x) = √(x−7)?', c:['x ≥ 7','x ≤ 7','x ≠ 7','All reals'], a:0, w:'Need x−7 ≥ 0.'},
+    {q:'A graph fails the vertical line test. This means:', c:['it is not a function','it is a function','it is a line','it has no domain'], a:0, w:'A repeated vertical crossing means one input has two outputs.'},
+    {q:'f(x) = x² − 3. Find f(−3).', c:['6','0','−6','−12'], a:0, w:'9−3=6.'}
+  ]
+},
+{
+  id:'t11', tier:4, tag:'SEC. 11', title:'Quadratic Functions & Equations',
+  why:'Quadratics are the flagship curved function — factoring, the quadratic formula, vertex form, and the discriminant all come back when analyzing parabolas.',
+  rules:[
+    'To solve by factoring: set the equation to 0, factor, then set each factor to 0.',
+    'Quadratic formula: x = (−b ± √(b² − 4ac)) / (2a).',
+    'Vertex form y = a(x−h)² + k has vertex (h, k).',
+    'The discriminant b²−4ac tells the number of real solutions: positive → two, zero → one, negative → none.'
+  ],
+  examples:[
+    {p:'Solve x² − 2x − 15 = 0 by factoring', steps:['(x−5)(x+3) = 0','x = 5 or x = −3'], ans:'x = 5, −3'},
+    {p:'Find the vertex of y = 2(x+1)² − 3', steps:['h = −1, k = −3'], ans:'(−1, −3)'}
+  ],
+  mistakes:[
+    'Forgetting the "±" in the quadratic formula (finding only one solution).',
+    'Misreading the sign of h in vertex form — (x+3)² means h = −3, not +3.',
+    'Miscalculating the discriminant, especially with negative b or c.'
+  ],
+  diag:[
+    {q:'Solve by factoring: x² − 5x + 6 = 0', c:['x = 2, 3','x = −2, −3','x = 1, 6','x = 6, −1'], a:0, w:'(x−2)(x−3)=0.'},
+    {q:'Solve using the quadratic formula: x² + 2x − 8 = 0', c:['x = 2, −4','x = −2, 4','x = 1, −8','x = 8, −1'], a:0, w:'disc=4+32=36, x=(−2±6)/2 → 2 or −4.'},
+    {q:'What is the vertex of y = (x−3)² + 5?', c:['(3,5)','(−3,5)','(3,−5)','(5,3)'], a:0, w:'Vertex form (h,k): h=3, k=5.'},
+    {q:'Find the axis of symmetry of y = x² − 4x + 1.', c:['x = 2','x = −2','x = 4','x = 1'], a:0, w:'−b/2a = 4/2 = 2.'},
+    {q:'How many real solutions does x² + 4x + 8 = 0 have?', c:['No real solutions','One real solution','Two real solutions','Infinitely many'], a:0, w:'disc=16−32=−16 < 0.'}
+  ],
+  practice:[
+    {q:'Solve by factoring: x² − 7x + 12 = 0', c:['x = 3, 4','x = −3, −4','x = 1, 12','x = 12, −1'], a:0, w:'(x−3)(x−4)=0.'},
+    {q:'Solve using the quadratic formula: x² + 3x − 10 = 0', c:['x = 2, −5','x = −2, 5','x = 1, −10','x = 10, −1'], a:0, w:'disc=9+40=49, x=(−3±7)/2 → 2 or −5.'},
+    {q:'What is the vertex of y = (x+4)² − 2?', c:['(−4,−2)','(4,−2)','(−4,2)','(2,−4)'], a:0, w:'h=−4, k=−2.'},
+    {q:'Find the axis of symmetry of y = x² − 6x + 5.', c:['x = 3','x = −3','x = 6','x = 1'], a:0, w:'−b/2a = 6/2 = 3.'},
+    {q:'How many real solutions does x² + 2x + 5 = 0 have?', c:['No real solutions','One real solution','Two real solutions','Infinitely many'], a:0, w:'disc=4−20=−16 < 0.'}
+  ]
+},
+{
+  id:'t12', tier:4, tag:'SEC. 12', title:'Exponential & Logarithmic Basics',
+  why:'Exponent rules and the definition of a logarithm are the two ideas the precalculus exponential/log unit is entirely built from — get these automatic now.',
+  rules:[
+    'Multiplying same-base powers: add exponents. aᵐ · aⁿ = aᵐ⁺ⁿ.',
+    'Raising a power to a power: multiply exponents. (aᵐ)ⁿ = aᵐⁿ.',
+    'Any nonzero number to the 0 power is 1.',
+    'A logarithm answers "what exponent?": log_b(x) = y means bʸ = x.'
+  ],
+  examples:[
+    {p:'Simplify (2x²)³ · x', steps:['(2x²)³ = 8x⁶','8x⁶ × x = 8x⁷'], ans:'8x⁷'},
+    {p:'Rewrite log₃ 81 = 4 in exponential form', steps:['base 3, exponent 4, result 81'], ans:'3⁴ = 81'}
+  ],
+  mistakes:[
+    'Adding exponents when the bases are different — that rule only works for matching bases.',
+    'Multiplying exponents when you should add them (or vice versa).',
+    'Mixing up which number is the base and which is the exponent when converting log ↔ exponential form.'
+  ],
+  diag:[
+    {q:'Simplify: 2³ × 2⁴', c:['2⁷','2¹²','4⁷','2¹'], a:0, w:'Add exponents: 3+4=7.'},
+    {q:'Simplify: (x³)⁴', c:['x¹²','x⁷','4x³','x^(3/4)'], a:0, w:'Multiply exponents: 3×4=12.'},
+    {q:'Evaluate: 5⁰', c:['1','0','5','Undefined'], a:0, w:'Any nonzero base to the 0 power is 1.'},
+    {q:'Rewrite log₂ 8 = 3 in exponential form.', c:['2³ = 8','3² = 8','8³ = 2','2⁸ = 3'], a:0, w:'base 2, exponent 3, result 8.'},
+    {q:'Evaluate: log₁₀ 100', c:['2','10','100','1'], a:0, w:'10²=100, so log=2.'}
+  ],
+  practice:[
+    {q:'Simplify: 3² × 3⁵', c:['3⁷','3¹⁰','9⁷','3³'], a:0, w:'Add exponents: 2+5=7.'},
+    {q:'Simplify: (x²)⁵', c:['x¹⁰','x⁷','5x²','x^(2/5)'], a:0, w:'Multiply exponents: 2×5=10.'},
+    {q:'Evaluate: 8⁰', c:['1','0','8','Undefined'], a:0, w:'Any nonzero base to the 0 power is 1.'},
+    {q:'Rewrite log₅ 25 = 2 in exponential form.', c:['5² = 25','2⁵ = 25','25² = 5','5²⁵ = 2'], a:0, w:'base 5, exponent 2, result 25.'},
+    {q:'Evaluate: log₁₀ 1000', c:['3','10','100','1000'], a:0, w:'10³=1000, so log=3.'}
+  ]
+}
+];
+
+const TIERS = [
+  {n:1, label:'Ground Floor', sub:'Arithmetic Foundations', ids:['t1','t2']},
+  {n:2, label:'Framing', sub:'Core Algebra I', ids:['t3','t4','t5']},
+  {n:3, label:'Structure', sub:'Algebra II Manipulation', ids:['t6','t7','t8','t9']},
+  {n:4, label:'Roof', sub:'Precalc-Ready Functions', ids:['t10','t11','t12']}
+];
+
+const PHASES = ['welcome','diagnostic','results','roadmap','dashboard'];
+const PHASE_LABELS = {welcome:'Welcome', diagnostic:'Diagnostic', results:'Results', roadmap:'Roadmap', dashboard:'Study Vault'};
+
+/* ======================= STATE ======================= */
+const state = {
+  screen:'welcome',
+  clientName:'Sharif',
+  diagIndex:0,
+  diagFlatQuestions: buildFlatDiagnostic(),
+  diagAnswers:{},        // "t1-0" -> choiceIndex or -1 for skip
+  diagComplete:false,
+  topicScores:{},        // t1 -> {correct, status}
+  practiceState:{},      // t1 -> {order:[...], answers:{}, submitted:false, score:null, mastered:false}
+  prepWeeks:3,
+  currentTopicId:null
+};
+
+function buildFlatDiagnostic(){
+  const flat=[];
+  TOPICS.forEach(t=>{
+    t.diag.forEach((q,i)=> flat.push({topicId:t.id, topicTitle:t.title, qIndex:i, q}));
+  });
+  return flat;
+}
+
+/* ======================= HELPERS ======================= */
+function statusFromScore(correct){
+  if(correct>=4) return 'strong';
+  if(correct===3) return 'review';
+  return 'priority';
+}
+function statusLabel(s){ return s==='strong'?'Strong': s==='review'?'Needs Review':'Priority'; }
+function statusMinutes(s){ return s==='strong'?15: s==='review'?45:90; }
+function getTopic(id){ return TOPICS.find(t=>t.id===id); }
+function tierOf(topicId){ return TOPICS.find(t=>t.id===topicId).tier; }
+function shuffle(arr){
+  const a=arr.slice();
+  for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+  return a;
+}
+
+function computeResults(){
+  TOPICS.forEach(t=>{
+    let correct=0;
+    t.diag.forEach((q,i)=>{
+      const ans = state.diagAnswers[t.id+'-'+i];
+      if(ans===q.a) correct++;
+    });
+    state.topicScores[t.id] = {correct, total:t.diag.length, status:statusFromScore(correct)};
+  });
+  state.diagComplete=true;
+}
+
+function overallReadiness(){
+  const scores = Object.values(state.topicScores);
+  if(!scores.length) return 0;
+  const sum = scores.reduce((s,x)=> s + (x.correct/x.total), 0);
+  return Math.round((sum/scores.length)*100);
+}
+
+function buildRoadmap(weeks){
+  // Ordered list: strong topics still appear but with light refresh time
+  const items = TOPICS.map(t=>{
+    const sc = state.topicScores[t.id];
+    return {id:t.id, title:t.title, tier:t.tier, tag:t.tag, status:sc.status, minutes:statusMinutes(sc.status), correct:sc.correct};
+  });
+  const total = items.reduce((s,i)=>s+i.minutes,0);
+  const target = total / weeks;
+  const buckets = Array.from({length:weeks}, ()=>[]);
+  let acc=0, wk=0;
+  items.forEach(item=>{
+    if(acc>=target && wk < weeks-1){ wk++; acc=0; }
+    buckets[wk].push(item);
+    acc+=item.minutes;
+  });
+  return buckets;
+}
+
+/* ======================= RENDER SHELL ======================= */
+function phaseIndexFor(screen){
+  if(screen==='topic') return PHASES.indexOf('dashboard');
+  return PHASES.indexOf(screen);
+}
+function renderTitleblock(){
+  document.getElementById('tbClient').textContent = (state.clientName||'STUDENT').toUpperCase();
+  const idx = phaseIndexFor(state.screen);
+  document.getElementById('tbSheet').textContent = String(idx+1).padStart(2,'0')+'/05 · '+PHASE_LABELS[PHASES[idx]].toUpperCase();
+  const dots = document.getElementById('tbDots');
+  dots.innerHTML='';
+  PHASES.forEach((p,i)=>{
+    const dot=document.createElement('div');
+    const locked = (i>0 && !state.diagComplete);
+    dot.className='tb-dot'+(i===idx?' active':'')+(locked?' locked':'')+(state.diagComplete && i<idx ? ' done':'');
+    dot.title = PHASE_LABELS[p];
+    if(!locked){ dot.addEventListener('click', ()=>{ state.screen=p; render(); }); }
+    dots.appendChild(dot);
+  });
+}
+
+function render(){
+  const app=document.getElementById('app');
+  if(state.screen==='welcome') app.innerHTML = screenWelcome();
+  else if(state.screen==='diagnostic') app.innerHTML = screenDiagnostic();
+  else if(state.screen==='results') app.innerHTML = screenResults();
+  else if(state.screen==='roadmap') app.innerHTML = screenRoadmap();
+  else if(state.screen==='dashboard') app.innerHTML = screenDashboard();
+  else if(state.screen==='topic') app.innerHTML = screenTopic(state.currentTopicId);
+  renderTitleblock();
+  window.scrollTo({top:0, behavior:'instant'});
+  wireEvents();
+}
+
+/* ======================= SCREENS ======================= */
+function diagramSVGRows(interactive){
+  return TIERS.map(tier=>{
+    const blocks = tier.ids.map(id=>{
+      const t=getTopic(id);
+      const sc = state.topicScores[id];
+      const cls = sc ? sc.status : '';
+      return `<div class="t-block ${cls}" data-topic="${id}">${t.title}</div>`;
+    }).join('');
+    return `<div class="tier-row">
+      <div class="tier-label">${tier.label}<br><span style="opacity:.6">${tier.sub}</span></div>
+      <div class="tier-blocks">${blocks}</div>
+    </div>`;
+  }).join('');
+}
+
+function screenWelcome(){
+  return `
+  <div class="paper">
+    <span class="eyebrow">Project Kickoff</span>
+    <h1 style="font-size:26px;">Pre-Calculus Readiness — Site Survey</h1>
+    <p>Twenty years is a long time — but the good news is that pre-algebra and algebra don't erode as much as the anxiety around them does. Most of it comes back fast once we find exactly where the gaps are. That's what this survey is for.</p>
+    <p>Here's the plan: you'll take a <b>thorough diagnostic</b> (~40–45 minutes, 60 questions, no timer, no judgment — a "not sure" option is always there so you never have to guess blindly). Then you'll get a <b>clear, prioritized roadmap</b> built around the time you actually have, plus <b>built-in mini-lessons and practice</b> for every topic that needs work.</p>
+    <div class="rules-box">
+      <b>Before you start:</b>
+      <ul>
+        <li>Grab paper and a pencil — work every problem by hand, the way you will on exam day.</li>
+        <li>No calculator, unless a question is purely about a percent/decimal calculation.</li>
+        <li>If you truly don't remember a concept, use "Not sure — skip." Guessing randomly will only make your roadmap less accurate.</li>
+      </ul>
+    </div>
+    <label style="display:block;margin:16px 0 6px;font-family:var(--font-mono);font-size:12px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.06em;">Name for the title block</label>
+    <input type="text" id="nameInput" value="${state.clientName}" placeholder="Your name">
+  </div>
+
+  <div class="hairline"></div>
+
+  <div class="diagram">
+    <div class="eyebrow" style="margin-bottom:14px;">Unsurveyed foundation — filled in once your diagnostic is scored</div>
+    ${diagramSVGRows(false)}
+  </div>
+
+  <div class="hairline"></div>
+
+  <div class="center">
+    <button class="btn btn-primary" id="startBtn" style="padding:16px 34px;font-size:14px;">Begin the Survey →</button>
+    <p class="muted" style="margin-top:12px;">12 sections · 60 questions · ~40–45 minutes · nothing is timed</p>
+  </div>
+  `;
+}
+
+function screenDiagnostic(){
+  const total = state.diagFlatQuestions.length;
+  const i = state.diagIndex;
+  const item = state.diagFlatQuestions[i];
+  const key = item.topicId+'-'+item.qIndex;
+  const selected = state.diagAnswers[key];
+  const pct = Math.round((i/total)*100);
+  const isFirstOfTopic = item.qIndex===0;
+  const tier = TIERS.find(t=>t.ids.includes(item.topicId));
+
+  const choicesHTML = item.q.c.map((c,idx)=>{
+    const sel = selected===idx ? ' selected' : '';
+    return `<button class="choice-btn${sel}" data-choice="${idx}">${c}</button>`;
+  }).join('');
+
+  return `
+    <div class="eyebrow">Diagnostic · Question ${i+1} of ${total}</div>
+    <div class="progress-track" style="margin-bottom:22px;"><div class="progress-fill" style="width:${pct}%;"></div></div>
+    ${isFirstOfTopic ? `<div class="muted" style="margin-bottom:10px;">Now entering — ${tier.label}: <b style="color:#fff;">${item.topicTitle}</b></div>` : ''}
+    <div class="paper">
+      <h2 style="font-size:19px;">${item.q.q}</h2>
+      <div style="margin-top:18px;">${choicesHTML}</div>
+      <button class="choice-btn skip" id="skipBtn">Not sure — skip this one</button>
+    </div>
+    <div class="btn-row" style="margin-top:18px;justify-content:space-between;">
+      <button class="btn btn-ghost btn-sm" id="backBtn" ${i===0?'disabled':''}>← Back</button>
+      <button class="btn btn-primary" id="nextBtn" ${selected===undefined?'disabled':''}>${i===total-1?'Finish & See Results':'Next →'}</button>
+    </div>
+  `;
+}
+
+function screenResults(){
+  const pct = overallReadiness();
+  const strongCount = Object.values(state.topicScores).filter(s=>s.status==='strong').length;
+  const reviewCount = Object.values(state.topicScores).filter(s=>s.status==='review').length;
+  const priorityCount = Object.values(state.topicScores).filter(s=>s.status==='priority').length;
+
+  const rows = TOPICS.map(t=>{
+    const sc = state.topicScores[t.id];
+    return `<div class="card topic-card" data-topic="${t.id}">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+        <div><span class="muted">${t.tag}</span> &nbsp; <b>${t.title}</b></div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span class="muted">${sc.correct}/${sc.total}</span>
+          <span class="badge badge-${sc.status}">${statusLabel(sc.status)}</span>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  return `
+    <span class="eyebrow">As-Built Survey</span>
+    <h1 style="font-size:24px;">Here's exactly where things stand.</h1>
+    <p class="muted">${strongCount} strong · ${reviewCount} need review · ${priorityCount} are priorities. That's completely normal after 20 years away — and it means we now know exactly where to spend your limited time.</p>
+
+    <div class="paper" style="margin:18px 0;">
+      <div class="eyebrow">Overall Readiness</div>
+      <div style="display:flex;align-items:baseline;gap:10px;">
+        <div style="font-family:var(--font-mono);font-size:42px;font-weight:800;">${pct}%</div>
+        <div class="muted">of prerequisite skills currently solid</div>
+      </div>
+      <div class="progress-track" style="margin-top:10px;height:12px;background:rgba(0,0,0,.12);"><div class="progress-fill" style="width:${pct}%;background:linear-gradient(90deg,#2c6b4c,#5fb489);"></div></div>
+    </div>
+
+    <div class="diagram" style="margin-bottom:20px;">
+      <div class="eyebrow" style="margin-bottom:14px;">As-Built Foundation Diagram — click any block for its lesson</div>
+      ${diagramSVGRows(true)}
+      <div style="margin-top:14px;display:flex;gap:16px;flex-wrap:wrap;font-size:12px;" class="muted">
+        <span><span style="display:inline-block;width:10px;height:10px;background:var(--green);border-radius:2px;margin-right:5px;"></span>Strong</span>
+        <span><span style="display:inline-block;width:10px;height:10px;background:var(--gold);border-radius:2px;margin-right:5px;"></span>Needs review</span>
+        <span><span style="display:inline-block;width:10px;height:10px;background:var(--amber);border-radius:2px;margin-right:5px;"></span>Priority</span>
+      </div>
+    </div>
+
+    <h3 style="margin-bottom:10px;">Section-by-section</h3>
+    ${rows}
+
+    <div class="btn-row" style="margin-top:24px;">
+      <button class="btn btn-primary" id="toRoadmap">Build My Study Roadmap →</button>
+      <button class="btn btn-ghost" id="downloadResults">Download results (.txt)</button>
+    </div>
+  `;
+}
+
+function weekLabel(bucket){
+  const tiersInWeek = [...new Set(bucket.map(i=>i.tier))];
+  const dominant = tiersInWeek[0];
+  const tierInfo = TIERS.find(t=>t.n===dominant);
+  return tierInfo ? tierInfo.label : 'Mixed Review';
+}
+
+function screenRoadmap(){
+  const buckets = buildRoadmap(state.prepWeeks);
+  const weekOptions = [2,3,4].map(w=>`<button class="btn btn-sm ${w===state.prepWeeks?'active':''}" data-weeks="${w}">${w} weeks</button>`).join('');
+
+  const weeksHTML = buckets.map((bucket,i)=>{
+    const items = bucket.map(item=>`
+      <div class="card" data-topic="${item.id}" style="cursor:pointer;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <div><span class="muted">${item.tag}</span> &nbsp;<b>${item.title}</b></div>
+          <div style="display:flex;gap:10px;align-items:center;">
+            <span class="muted">~${item.minutes} min</span>
+            <span class="badge badge-${item.status}">${statusLabel(item.status)}</span>
+          </div>
+        </div>
+      </div>`).join('');
+    const totalMin = bucket.reduce((s,i)=>s+i.minutes,0);
+    return `<div class="paper" style="margin-bottom:16px;">
+      <div class="eyebrow">Week ${i+1} — ${weekLabel(bucket)}</div>
+      <p class="muted" style="margin-top:-6px;">Estimated ${Math.round(totalMin/60*10)/10} hours this week</p>
+      ${items}
+    </div>`;
+  }).join('');
+
+  return `
+    <span class="eyebrow">Construction Schedule</span>
+    <h1 style="font-size:24px;">Your step-by-step study roadmap.</h1>
+    <p class="muted">Topics stay in dependency order — ground floor before framing, framing before structure — so you're never building on a gap. Adjust the plan to match your actual timeline:</p>
+    <div class="week-toggle btn-row" style="margin:14px 0 22px;">${weekOptions}</div>
+
+    ${weeksHTML}
+
+    <div class="rules-box">
+      <b>Why this order works (the research):</b>
+      <ul>
+        <li><b>Retrieval practice</b> — actively answering questions (not just re-reading) is one of the most reliable ways to make math stick.</li>
+        <li><b>Spacing</b> — revisit a topic a few days after first studying it, rather than cramming it once.</li>
+        <li><b>Interleaving</b> — once you've covered 2–3 topics, mix practice problems between them instead of only doing one type in a row; it builds the skill of recognizing which method a problem needs.</li>
+        <li><b>Worked examples first</b> — study a solved example closely before attempting a similar problem cold.</li>
+      </ul>
+    </div>
+
+    <div class="btn-row" style="margin-top:10px;">
+      <button class="btn btn-primary" id="toDashboard">Open the Study Vault →</button>
+      <button class="btn btn-ghost" id="downloadRoadmap">Download roadmap (.txt)</button>
+    </div>
+  `;
+}
+
+function screenDashboard(){
+  const cards = TOPICS.map(t=>{
+    const sc = state.topicScores[t.id];
+    const ps = state.practiceState[t.id];
+    const mastered = ps && ps.mastered;
+    return `<div class="card topic-card" data-topic="${t.id}">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+        <div>
+          <div class="muted" style="font-size:11px;">${t.tag} · TIER ${t.tier}</div>
+          <b>${t.title}</b>
+        </div>
+        <span class="badge badge-${sc.status}">${statusLabel(sc.status)}</span>
+      </div>
+      <div style="margin-top:10px;font-size:12.5px;" class="muted">Diagnostic: ${sc.correct}/${sc.total} ${mastered ? ' &nbsp;·&nbsp; ✅ Practice mastered' : ''}</div>
+    </div>`;
+  }).join('');
+
+  const masteredCount = TOPICS.filter(t=> state.practiceState[t.id] && state.practiceState[t.id].mastered).length;
+
+  return `
+    <span class="eyebrow">Study Vault</span>
+    <h1 style="font-size:24px;">Every section, one lesson away.</h1>
+    <p class="muted">${masteredCount} of 12 sections marked mastered through practice. Open any card for a mini-lesson, worked examples, and a fresh practice set.</p>
+    <div class="grid2">${cards}</div>
+    <div class="btn-row" style="margin-top:20px;">
+      <button class="btn btn-ghost" id="toRoadmapFromDash">← Back to Roadmap</button>
+    </div>
+  `;
+}
+
+function screenTopic(topicId){
+  const t = getTopic(topicId);
+  const sc = state.topicScores[topicId];
+  if(!state.practiceState[topicId]){
+    state.practiceState[topicId] = {order: t.practice.map((_,i)=>i), answers:{}, submitted:false, score:null, mastered:false};
+  }
+  const ps = state.practiceState[topicId];
+
+  const rulesHTML = t.rules.map(r=>`<li>${r}</li>`).join('');
+  const examplesHTML = t.examples.map(ex=>`
+    <div class="example-box">
+      <b>${ex.p}</b>
+      <div class="steps">${ex.steps.join('<br>')}</div>
+      <div style="margin-top:6px;"><b>Answer: ${ex.ans}</b></div>
+    </div>`).join('');
+  const mistakesHTML = t.mistakes.map(m=>`<li>${m}</li>`).join('');
+
+  const practiceHTML = ps.order.map((qi,pos)=>{
+    const q = t.practice[qi];
+    const selected = ps.answers[pos];
+    const choicesHTML = q.c.map((c,idx)=>{
+      let cls='choice-btn';
+      if(ps.submitted){
+        if(idx===q.a) cls+=' correct';
+        else if(idx===selected) cls+=' incorrect';
+      } else if(selected===idx) cls+=' selected';
+      return `<button class="${cls}" data-pq="${pos}" data-choice="${idx}" ${ps.submitted?'disabled':''}>${c}</button>`;
+    }).join('');
+    return `<div class="card" style="margin-bottom:10px;">
+      <div style="margin-bottom:8px;"><b>${pos+1}.</b> ${q.q}</div>
+      ${choicesHTML}
+      ${ps.submitted ? `<div class="muted" style="margin-top:6px;font-size:13px;">${q.w}</div>` : ''}
+    </div>`;
+  }).join('');
+
+  const allAnswered = ps.order.every((_,pos)=> ps.answers[pos]!==undefined);
+
+  return `
+    <button class="btn btn-ghost btn-sm" id="backToDash">← Study Vault</button>
+    <div style="margin-top:14px;">
+      <span class="eyebrow">${t.tag} · TIER ${t.tier}</span>
+      <h1 style="font-size:23px;">${t.title}</h1>
+      <div class="btn-row" style="margin-bottom:14px;">
+        <span class="badge badge-${sc.status}">Diagnostic: ${statusLabel(sc.status)} (${sc.correct}/${sc.total})</span>
+        ${ps.mastered ? '<span class="stamp">✓ Approved</span>' : ''}
+      </div>
+    </div>
+
+    <div class="paper">
+      <p><b>Why it matters:</b> ${t.why}</p>
+      <div class="rules-box"><b>Key rules</b><ul>${rulesHTML}</ul></div>
+      <h3>Worked examples</h3>
+      ${examplesHTML}
+      <div class="mistake-box"><b>Common mistakes</b><ul>${mistakesHTML}</ul></div>
+    </div>
+
+    <div class="hairline"></div>
+    <h3>Practice set ${ps.submitted ? `— Score: ${ps.score}/5` : ''}</h3>
+    ${practiceHTML}
+
+    <div class="btn-row" style="margin-top:10px;">
+      ${!ps.submitted ? `<button class="btn btn-primary" id="submitPractice" ${allAnswered?'':'disabled'}>Check My Answers</button>` : `<button class="btn btn-primary" id="retakePractice">Retake with shuffled choices</button>`}
+    </div>
+  `;
+}
+
+/* ======================= EVENTS ======================= */
+function wireEvents(){
+  const app = document.getElementById('app');
+
+  // Welcome
+  const startBtn = document.getElementById('startBtn');
+  if(startBtn){
+    startBtn.addEventListener('click', ()=>{
+      const nameInput = document.getElementById('nameInput');
+      if(nameInput && nameInput.value.trim()) state.clientName = nameInput.value.trim();
+      state.screen='diagnostic';
+      render();
+    });
+  }
+
+  // Diagnostic
+  app.querySelectorAll('.choice-btn[data-choice]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      if(state.screen==='diagnostic'){
+        const item = state.diagFlatQuestions[state.diagIndex];
+        const key = item.topicId+'-'+item.qIndex;
+        state.diagAnswers[key] = Number(btn.dataset.choice);
+        render();
+      }
+    });
+  });
+  const skipBtn = document.getElementById('skipBtn');
+  if(skipBtn){
+    skipBtn.addEventListener('click', ()=>{
+      const item = state.diagFlatQuestions[state.diagIndex];
+      const key = item.topicId+'-'+item.qIndex;
+      state.diagAnswers[key] = -1;
+      goDiagNext();
+    });
+  }
+  const nextBtn = document.getElementById('nextBtn');
+  if(nextBtn) nextBtn.addEventListener('click', goDiagNext);
+  const backBtn = document.getElementById('backBtn');
+  if(backBtn) backBtn.addEventListener('click', ()=>{ state.diagIndex=Math.max(0,state.diagIndex-1); render(); });
+
+  // Results
+  app.querySelectorAll('.t-block[data-topic]').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      if(state.diagComplete){ state.currentTopicId=b.dataset.topic; state.screen='topic'; render(); }
+    });
+  });
+  app.querySelectorAll('.topic-card[data-topic]').forEach(c=>{
+    c.addEventListener('click', ()=>{ state.currentTopicId=c.dataset.topic; state.screen='topic'; render(); });
+  });
+  const toRoadmap = document.getElementById('toRoadmap');
+  if(toRoadmap) toRoadmap.addEventListener('click', ()=>{ state.screen='roadmap'; render(); });
+  const downloadResults = document.getElementById('downloadResults');
+  if(downloadResults) downloadResults.addEventListener('click', ()=> downloadReport('results'));
+
+  // Roadmap
+  app.querySelectorAll('[data-weeks]').forEach(b=>{
+    b.addEventListener('click', ()=>{ state.prepWeeks=Number(b.dataset.weeks); render(); });
+  });
+  app.querySelectorAll('.card[data-topic]').forEach(c=>{
+    c.addEventListener('click', ()=>{ state.currentTopicId=c.dataset.topic; state.screen='topic'; render(); });
+  });
+  const toDashboard = document.getElementById('toDashboard');
+  if(toDashboard) toDashboard.addEventListener('click', ()=>{ state.screen='dashboard'; render(); });
+  const downloadRoadmap = document.getElementById('downloadRoadmap');
+  if(downloadRoadmap) downloadRoadmap.addEventListener('click', ()=> downloadReport('roadmap'));
+
+  // Dashboard
+  const toRoadmapFromDash = document.getElementById('toRoadmapFromDash');
+  if(toRoadmapFromDash) toRoadmapFromDash.addEventListener('click', ()=>{ state.screen='roadmap'; render(); });
+
+  // Topic detail
+  const backToDash = document.getElementById('backToDash');
+  if(backToDash) backToDash.addEventListener('click', ()=>{ state.screen='dashboard'; render(); });
+
+  app.querySelectorAll('.choice-btn[data-pq]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const ps = state.practiceState[state.currentTopicId];
+      if(ps.submitted) return;
+      ps.answers[Number(btn.dataset.pq)] = Number(btn.dataset.choice);
+      render();
+    });
+  });
+  const submitPractice = document.getElementById('submitPractice');
+  if(submitPractice){
+    submitPractice.addEventListener('click', ()=>{
+      const t = getTopic(state.currentTopicId);
+      const ps = state.practiceState[state.currentTopicId];
+      let correct=0;
+      ps.order.forEach((qi,pos)=>{ if(ps.answers[pos]===t.practice[qi].a) correct++; });
+      ps.score=correct;
+      ps.submitted=true;
+      ps.mastered = correct>=4;
+      render();
+    });
+  }
+  const retakePractice = document.getElementById('retakePractice');
+  if(retakePractice){
+    retakePractice.addEventListener('click', ()=>{
+      const t = getTopic(state.currentTopicId);
+      state.practiceState[state.currentTopicId] = {
+        order: shuffle(t.practice.map((_,i)=>i)), answers:{}, submitted:false, score:null,
+        mastered: state.practiceState[state.currentTopicId].mastered
+      };
+      render();
+    });
+  }
+}
+
+function goDiagNext(){
+  if(state.diagIndex < state.diagFlatQuestions.length-1){
+    state.diagIndex++;
+    render();
+  } else {
+    computeResults();
+    state.screen='results';
+    render();
+  }
+}
+
+function downloadReport(kind){
+  const lines=[];
+  lines.push('PRE-CALCULUS READINESS SURVEY');
+  lines.push('Client: '+state.clientName);
+  lines.push('Overall readiness: '+overallReadiness()+'%');
+  lines.push('');
+  lines.push('SECTION SCORES');
+  TOPICS.forEach(t=>{
+    const sc = state.topicScores[t.id];
+    lines.push('- '+t.title+': '+sc.correct+'/'+sc.total+' ('+statusLabel(sc.status)+')');
+  });
+  if(kind==='roadmap'){
+    lines.push('');
+    lines.push(state.prepWeeks+'-WEEK STUDY ROADMAP');
+    const buckets = buildRoadmap(state.prepWeeks);
+    buckets.forEach((bucket,i)=>{
+      lines.push('');
+      lines.push('Week '+(i+1)+' — '+weekLabel(bucket));
+      bucket.forEach(item=> lines.push('  • '+item.title+' ('+statusLabel(item.status)+', ~'+item.minutes+' min)'));
+    });
+  }
+  const blob = new Blob([lines.join('\\n')], {type:'text/plain'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href=url; a.download='precalc-readiness-'+kind+'.txt';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+/* ======================= INIT ======================= */
+render();
+</script>
+</body>
+</html>
